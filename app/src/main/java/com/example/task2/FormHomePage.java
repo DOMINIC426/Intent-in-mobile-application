@@ -3,6 +3,8 @@ package com.example.task2;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -44,17 +46,33 @@ public class FormHomePage extends AppCompatActivity {
 
                 if (userName.isEmpty()) {
                     Snackbar snackbar = Snackbar.make(v, "The name is required", 3000);
-                    snackbar.setTextColor(Color.parseColor("#FFFFFF"));
+                    snackbar.setTextColor(Color.parseColor("#FB0623"));
                     snackbar.show();
                 } else if (userRegNo.isEmpty()) {
                     Snackbar snackbar = Snackbar.make(v, "The reg no is required", 3000);
-                    snackbar.setTextColor(Color.parseColor("#FFFFFF"));
+                    snackbar.setTextColor(Color.parseColor("#FB0623"));
                     snackbar.show();
                 } else {
                     Intent intent = new Intent(FormHomePage.this, RegistartionDetails.class);
                     intent.putExtra("name", userName);
                     intent.putExtra("regNo", userRegNo);
-                    startActivity(intent);
+                    Snackbar snackbar = Snackbar.make(v, "Registration successful !! "+name.getText(), 3000);
+                    snackbar.setTextColor(Color.parseColor("#4CAF50"));
+                    snackbar.show();
+
+                    new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            if(!isFinishing()){
+                                startActivity(intent);
+                                submitButton.setEnabled(true);
+                            }
+                        }
+                    },3000);
+
+
+
+
                 }
             }
         });
