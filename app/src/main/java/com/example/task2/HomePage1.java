@@ -11,6 +11,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.snackbar.Snackbar;
+
 public class HomePage1 extends AppCompatActivity {
 
     private ImageView backArrow;
@@ -34,6 +36,8 @@ public class HomePage1 extends AppCompatActivity {
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                Snackbar snackbar = Snackbar.make(v,"Your Moving back ",20000);
+                snackbar.show();
                 finish();
             }
         });
