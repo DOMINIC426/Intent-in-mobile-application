@@ -7,163 +7,156 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-
     <androidx.cardview.widget.CardView
         android:id="@+id/card1"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        app:cardBackgroundColor="@color/blue"
-        android:padding="30dp"
-        >
+        app:cardBackgroundColor="@color/blue">
+
         <TextView
             android:id="@+id/welcome"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Welcome back"
+            android:layout_gravity="center"
             android:gravity="center"
+            android:text="Welcome back"
             android:textColor="@color/white"
-            android:textSize="30sp"
-            />
+            android:textSize="30sp" />
     </androidx.cardview.widget.CardView>
 
-
-
     <LinearLayout
-
+        android:id="@+id/card2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/card2"
-        android:layout_marginTop="70dp"
         android:layout_below="@+id/card1"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="16dp"
         android:background="@drawable/rectangle_card"
-        android:padding="14dp"
         android:orientation="vertical"
-        >
+        android:padding="14dp">
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Task one"
-            android:textStyle="bold"
-            android:textSize="25dp"
-            android:textColor="@color/white"
             android:gravity="center"
-            />
+            android:text="Task one"
+            android:textColor="@color/white"
+            android:textSize="25dp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/task_one"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
             android:text="@string/card1_description"
             android:textColor="@color/gray"
-            android:textSize="20sp"
-            />
+            android:textSize="20sp" />
 
     </LinearLayout>
 
-
-<!--    Linear Layout 2 for the task two card -->
+    <!-- Linear Layout 2 for the task two card -->
     <LinearLayout
+        android:id="@+id/card3"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/card3"
-        android:layout_marginTop="30dp"
         android:layout_below="@+id/card2"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
         android:background="@drawable/rectangle_card"
-        android:padding="14dp"
         android:orientation="vertical"
-        >
+        android:padding="14dp">
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Task two"
-            android:textStyle="bold"
-            android:textSize="25dp"
-            android:textColor="@color/white"
             android:gravity="center"
-            />
+            android:text="Task two"
+            android:textColor="@color/white"
+            android:textSize="25dp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/task_two"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
             android:text="@string/card2_description"
             android:textColor="@color/gray"
-            android:textSize="20sp"
-            />
+            android:textSize="20sp" />
 
     </LinearLayout>
 
-<!--    the third task -->
+    <!-- the third task -->
     <LinearLayout
+        android:id="@+id/card4"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/card4"
-        android:layout_marginTop="30dp"
         android:layout_below="@+id/card3"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
         android:background="@drawable/rectangle_card"
-        android:padding="14dp"
         android:orientation="vertical"
-        >
+        android:padding="14dp">
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Task three"
-            android:textSize="25dp"
-            android:textStyle="bold"
-            android:textColor="@color/white"
             android:gravity="center"
-            />
+            android:text="Task three"
+            android:textColor="@color/white"
+            android:textSize="25dp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/task_three"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
             android:text="@string/card3_description"
             android:textColor="@color/gray"
-            android:textSize="20sp"
-            />
+            android:textSize="20sp" />
 
     </LinearLayout>
 
-<!--    the card 4 for the task no 4-->
+    <!-- the card 4 for the task no 4 -->
     <LinearLayout
+        android:id="@+id/card5"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/card5"
-        android:layout_marginTop="30dp"
         android:layout_below="@+id/card4"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
         android:background="@drawable/rectangle_card"
-        android:padding="14dp"
         android:orientation="vertical"
-        >
+        android:padding="14dp">
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Task four"
-            android:textSize="25dp"
-            android:textStyle="bold"
-            android:textColor="@color/white"
             android:gravity="center"
-            />
+            android:text="Task four"
+            android:textColor="@color/white"
+            android:textSize="25dp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/task_four"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
             android:text="@string/card4_description"
             android:textColor="@color/gray"
-            android:textSize="20sp"
-            />
+            android:textSize="20sp" />
 
     </LinearLayout>
-
-
-
-
-
-
-
-
-
 
 </RelativeLayout>
