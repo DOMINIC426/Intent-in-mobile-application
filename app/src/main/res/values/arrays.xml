@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="courses">
+        <item>Select course</item>
+        <item>Software Engineering</item>
+        <item>Computer science</item>
+        <item>Cyber security</item>
+        <item>Multimedia </item>
+    </string-array>
+</resources>

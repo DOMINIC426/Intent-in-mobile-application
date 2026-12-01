@@ -36,8 +36,6 @@ public class HomePage1 extends AppCompatActivity {
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Snackbar snackbar = Snackbar.make(v,"Your Moving back ",20000);
-                snackbar.show();
                 finish();
             }
         });
