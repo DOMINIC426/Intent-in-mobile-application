@@ -1,24 +1,33 @@
 package com.example.task2;
 
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.appcompat.widget.AppCompatButton;
+
+import com.google.android.material.snackbar.Snackbar;
 
 public class FormHomePage extends AppCompatActivity {
 
     private ImageView backArrow;
+    private AppCompatButton submitButton;
+    private EditText name;
+    private EditText regNo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_form_home_page);
+
         backArrow = findViewById(R.id.back_arrow2);
+        submitButton = findViewById(R.id.submit_btn);
+        name = findViewById(R.id.edt_name);
+        regNo = findViewById(R.id.edt_regNo);
 
         backArrow.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -27,8 +36,27 @@ public class FormHomePage extends AppCompatActivity {
             }
         });
 
+        submitButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String userName = name.getText().toString().trim();
+                String userRegNo = regNo.getText().toString().trim();
 
-
-
+                if (userName.isEmpty()) {
+                    Snackbar snackbar = Snackbar.make(v, "The name is required", 3000);
+                    snackbar.setTextColor(Color.parseColor("#FFFFFF"));
+                    snackbar.show();
+                } else if (userRegNo.isEmpty()) {
+                    Snackbar snackbar = Snackbar.make(v, "The reg no is required", 3000);
+                    snackbar.setTextColor(Color.parseColor("#FFFFFF"));
+                    snackbar.show();
+                } else {
+                    Intent intent = new Intent(FormHomePage.this, RegistartionDetails.class);
+                    intent.putExtra("name", userName);
+                    intent.putExtra("regNo", userRegNo);
+                    startActivity(intent);
+                }
+            }
+        });
     }
 }
