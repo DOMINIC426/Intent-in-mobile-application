@@ -38,30 +38,28 @@ public class FormHomePage extends AppCompatActivity {
         name = findViewById(R.id.edt_name);
         regNo = findViewById(R.id.edt_regNo);
 
-//        introducing the Array of Programmes
+        // 1. the list of courses
         ArrayList<String> courses = new ArrayList<>();
-        courses.add("select course");
+        courses.add("Select course");
         courses.add("Software");
         courses.add("Computer science");
         courses.add("MTA");
 
+        // 2. Pass 'courses' (the ArrayList) into the ArrayAdapter
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                courses
+        );
 
-//        adapter for courses
-       // ArrayAdapter<String> adapter = new ArrayAdapter<>(this, androidx.R.layout.support_simple_spinner_dropdown_item,courseSpinner);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        courseSpinner.setAdapter(adapter);
 
-//        the spinner set select
 
-        courseSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
 
-            }
 
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
 
-            }
-        });
+/////    BACK ARROW BUTTON *************************************************************
 
         backArrow.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -70,11 +68,14 @@ public class FormHomePage extends AppCompatActivity {
             }
         });
 
+        /// SUBMIT FORM BUTTON ***************************************************************
+
         submitButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String userName = name.getText().toString().trim();
                 String userRegNo = regNo.getText().toString().trim();
+                String selectedCourse = courseSpinner.getSelectedItem().toString();
 
                 if (userName.isEmpty()) {
                     Snackbar snackbar = Snackbar.make(v, "The name is required", 3000);
@@ -84,27 +85,34 @@ public class FormHomePage extends AppCompatActivity {
                     Snackbar snackbar = Snackbar.make(v, "The reg no is required", 3000);
                     snackbar.setTextColor(Color.parseColor("#FB0623"));
                     snackbar.show();
+                } else if (courseSpinner.getSelectedItemPosition() == 0) {
+                    Snackbar snackbar = Snackbar.make(v, "Please select a course", 3000);
+                    snackbar.setTextColor(Color.parseColor("#FB0623"));
+                    snackbar.show();
                 } else {
+                    submitButton.setEnabled(false);
+
                     Intent intent = new Intent(FormHomePage.this, RegistartionDetails.class);
                     intent.putExtra("name", userName);
                     intent.putExtra("regNo", userRegNo);
-                    Snackbar snackbar = Snackbar.make(v, "Registration successful !! "+name.getText(), 3000);
+                    intent.putExtra("course", selectedCourse);
+
+                    Snackbar snackbar = Snackbar.make(v, "Registration successful !! " + userName, 3000);
                     snackbar.setTextColor(Color.parseColor("#4CAF50"));
                     snackbar.show();
+
+
+                    ///// HOLD AND WAIT FUNCTION / PAUSE FUNCTION BEFORE MOVE TO NEXT INTENT
 
                     new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
                         @Override
                         public void run() {
-                            if(!isFinishing()){
+                            if (!isFinishing()) {
                                 startActivity(intent);
                                 submitButton.setEnabled(true);
                             }
                         }
-                    },3000);
-
-
-
-
+                    }, 3000);
                 }
             }
         });
